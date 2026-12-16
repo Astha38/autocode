@@ -1,0 +1,452 @@
+import { useState } from "react";
+
+import {
+  LayoutDashboard,
+  Globe,
+  Layers,
+  Workflow,
+  Search,
+  Users,
+  Bell,
+  Plus,
+  Sparkles,
+  ArrowUpRight,
+  MessageSquare,
+  Settings,
+  Menu,
+  X,
+  ExternalLink,
+  Code2,
+  Palette,
+  Monitor,
+} from "lucide-react";
+
+import Websites from "./pages/Websites";
+import Editor from "./pages/Editor";
+import Workflows from "./pages/Workflows";
+import SEO from "./pages/SEO";
+import Leads from "./pages/Leads";
+
+import "./App.css";
+
+function App() {
+  const [active, setActive] = useState("Studio");
+  const [prompt, setPrompt] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const [websites, setWebsites] = useState([
+    {
+      name: "My Portfolio",
+      type: "Personal Website",
+      status: "Draft",
+    },
+    {
+      name: "Business Website",
+      type: "Business Website",
+      status: "Draft",
+    },
+  ]);
+
+  // SIDEBAR NAVIGATION
+
+  const navigation = [
+    { name: "Studio", icon: LayoutDashboard },
+    { name: "Websites", icon: Globe },
+    { name: "Editor", icon: Layers },
+    { name: "Workflows", icon: Workflow },
+    { name: "SEO", icon: Search },
+    { name: "Leads", icon: Users },
+  ];
+
+  // DASHBOARD STATISTICS
+
+  const stats = [
+    {
+      title: "Total Websites",
+      value: websites.length.toString().padStart(2, "0"),
+      icon: Globe,
+    },
+    {
+      title: "Total Leads",
+      value: "128",
+      icon: Users,
+    },
+    {
+      title: "SEO Score",
+      value: "92%",
+      icon: Search,
+    },
+    {
+      title: "Active Workflows",
+      value: "08",
+      icon: Workflow,
+    },
+  ];
+
+  // AI WEBSITE GENERATOR
+
+  const handleGenerate = () => {
+    if (!prompt.trim()) {
+      alert("Please describe your website idea first.");
+      return;
+    }
+
+    const newWebsite = {
+      name:
+        prompt.length > 22
+          ? prompt.slice(0, 22) + "..."
+          : prompt,
+      type: "AI Generated Website",
+      status: "Draft",
+    };
+
+    setWebsites((previous) => [
+      ...previous,
+      newWebsite,
+    ]);
+
+    setPrompt("");
+    setActive("Websites");
+  };
+
+  // STUDIO DASHBOARD
+
+  const renderStudio = () => (
+    <>
+      {/* WELCOME SECTION */}
+
+      <section className="welcome-section">
+        <div>
+          <span className="eyebrow">
+            <Sparkles size={15} />
+            YOUR CREATIVE WORKSPACE
+          </span>
+
+          <h1>
+            Good to see you<span>.</span>
+          </h1>
+
+          <p>
+            Build something amazing with Autosite.
+          </p>
+        </div>
+
+        <button
+          className="new-website-btn"
+          onClick={() => setActive("Websites")}
+        >
+          <Plus size={19} />
+          New website
+        </button>
+      </section>
+
+      {/* AI GENERATOR */}
+
+      <section className="generator">
+        <div className="generator-content">
+          <span className="eyebrow">
+            <Sparkles size={16} />
+            AI WEBSITE GENERATOR
+          </span>
+
+          <h2>Your idea. Your website.</h2>
+
+          <h2 className="gradient-text">
+            Made effortlessly.
+          </h2>
+
+          <p>
+            Describe your business and let Autosite help
+            you create your website experience.
+          </p>
+
+          <div className="generator-input">
+            <input
+              type="text"
+              placeholder="Describe the website you want to create..."
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              onKeyDown={(e) =>
+                e.key === "Enter" && handleGenerate()
+              }
+            />
+
+            <button onClick={handleGenerate}>
+              <Sparkles size={16} />
+              Generate
+            </button>
+          </div>
+
+          <span className="input-hint">
+            Example: A modern portfolio for a creative designer.
+          </span>
+        </div>
+
+        <div className="generator-decoration">
+          <Code2 size={100} strokeWidth={1} />
+        </div>
+      </section>
+
+      {/* STATISTICS */}
+
+      <section className="stats-grid">
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+
+          return (
+            <div className="stat-card" key={stat.title}>
+              <div className="stat-top">
+                <span>{stat.title}</span>
+                <Icon size={21} />
+              </div>
+
+              <h2>{stat.value}</h2>
+
+              <p>Workspace overview</p>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* WEBSITES AND OVERVIEW */}
+
+      <section className="content-grid">
+        <div className="websites-section">
+          <div className="section-heading">
+            <div>
+              <h2>Your websites</h2>
+              <p>Manage your recent projects.</p>
+            </div>
+
+            <button onClick={() => setActive("Websites")}>
+              View all
+              <ArrowUpRight size={17} />
+            </button>
+          </div>
+
+          <div className="website-grid">
+            {websites.map((website, index) => (
+              <div className="website-card" key={index}>
+                <div className="website-preview">
+                  <div className="preview-icon">
+                    <Monitor size={42} />
+                  </div>
+
+                  <span className="draft-badge">
+                    {website.status}
+                  </span>
+                </div>
+
+                <div className="website-info">
+                  <h3>{website.name}</h3>
+                  <p>{website.type}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* QUICK OVERVIEW */}
+
+        <aside className="overview-card">
+          <h2>Quick overview</h2>
+          <p>Workspace tools</p>
+
+          <div className="overview-item">
+            <div className="overview-icon">
+              <MessageSquare size={21} />
+            </div>
+
+            <div>
+              <h3>AI Assistant</h3>
+              <span>Create and improve content.</span>
+            </div>
+          </div>
+
+          <div className="overview-item">
+            <div className="overview-icon">
+              <Workflow size={21} />
+            </div>
+
+            <div>
+              <h3>Automation</h3>
+              <span>Explore visual workflows.</span>
+            </div>
+          </div>
+
+          <div className="overview-item">
+            <div className="overview-icon">
+              <Palette size={21} />
+            </div>
+
+            <div>
+              <h3>Design Studio</h3>
+              <span>Customize your website.</span>
+            </div>
+          </div>
+
+          <button
+            className="explore-btn"
+            onClick={() => setActive("Editor")}
+          >
+            Explore workspace
+            <ExternalLink size={16} />
+          </button>
+        </aside>
+      </section>
+
+      {/* FOOTER */}
+
+      <footer className="footer">
+        © 2026 Autosite Studio. Designed to create.
+      </footer>
+    </>
+  );
+
+  // PAGE ROUTING
+
+  const renderPage = () => {
+    switch (active) {
+      case "Studio":
+        return renderStudio();
+
+      case "Websites":
+        return (
+          <Websites
+            websites={websites}
+            setWebsites={setWebsites}
+          />
+        );
+
+      case "Editor":
+        return <Editor />;
+
+      case "Workflows":
+        return <Workflows />;
+
+      case "SEO":
+        return <SEO />;
+
+      case "Leads":
+        return <Leads />;
+
+      default:
+        return renderStudio();
+    }
+  };
+
+  // MAIN APP
+
+  return (
+    <div className="dashboard">
+
+      {/* SIDEBAR */}
+
+      <aside
+        className={`sidebar ${
+          sidebarOpen ? "sidebar-open" : ""
+        }`}
+      >
+        <div className="brand">
+          <div className="brand-logo">A</div>
+
+          <div>
+            <h2>autosite</h2>
+            <span>WEBSITE STUDIO</span>
+          </div>
+
+          <button
+            className="close-sidebar"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <p className="nav-heading">WORKSPACE</p>
+
+        <nav className="navigation">
+          {navigation.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <button
+                key={item.name}
+                className={`nav-item ${
+                  active === item.name ? "active" : ""
+                }`}
+                onClick={() => {
+                  setActive(item.name);
+                  setSidebarOpen(false);
+                }}
+              >
+                <Icon size={19} />
+                <span>{item.name}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* WORKSPACE CARD */}
+
+        <div className="workspace-card">
+          <Sparkles size={19} />
+
+          <h3>Your workspace</h3>
+
+          <p>Your creative space is ready.</p>
+
+          <div className="progress">
+            <div></div>
+          </div>
+        </div>
+
+        {/* SETTINGS */}
+
+        <button
+          className="sidebar-bottom"
+          onClick={() => alert("Settings module coming soon!")}
+        >
+          <Settings size={18} />
+          <span>Settings</span>
+        </button>
+      </aside>
+
+      {/* MAIN CONTENT */}
+
+      <main className="main-content">
+
+        {/* TOPBAR */}
+
+        <header className="topbar">
+          <button
+            className="menu-btn"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+          >
+            <Menu size={23} />
+          </button>
+
+          <div className="breadcrumb">
+            Workspace <span>/</span> {active}
+          </div>
+
+          <div className="top-actions">
+            <button className="icon-btn">
+              <Bell size={20} />
+            </button>
+
+            <div className="profile">H</div>
+          </div>
+        </header>
+
+        {/* ACTIVE PAGE */}
+
+        {renderPage()}
+
+      </main>
+
+    </div>
+  );
+}
+
+export default App;
