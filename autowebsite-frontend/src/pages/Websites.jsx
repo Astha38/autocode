@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-function Websites({ websites = [], setWebsites = () => {} }) {
+function Websites({ websites = [], setWebsites = () => {}, onOpenGenerated = null }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
 
@@ -181,6 +181,16 @@ function Websites({ websites = [], setWebsites = () => {} }) {
 
               {/* Website Actions */}
               <div className="website-actions">
+
+                {website.generatedData && onOpenGenerated && (
+                  <button
+                    className="edit-btn"
+                    onClick={() => onOpenGenerated(website.generatedData)}
+                  >
+                    <ExternalLink size={15} />
+                    Open
+                  </button>
+                )}
 
                 <button
                   className="edit-btn"
